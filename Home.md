@@ -70,8 +70,26 @@ CISC 330 assignment 1
           (Dr Ellis, CISC 271 class notes)
     - Create a matrix M whose rows are [-2*xjT 1] where xjT is the row vector of each point in the dataset
     - create a matrix b whose rows are [-1*xj.xj] where xj is a point in the dataset (1 row for each point)
-    - solve the linear equations M*[[ctr] [sigma]] = b
+    - solve the linear equations M*[ctr, sigma] = b
        - ctr is the reconstructed center point of the sphere, and sigma is ctr.ctr - radius^2
     - use sigma and the center point to solve for the radius
   - error is the standard deviation between the initial center point and radius and the computed center point and radius
     - The error value increased as the maximum offset increased 
+
+6. Line simulation and reconstruction
+  - find the direction vector of the line by subtracting point A - point B and dividing by the length
+  - randomly select the offset for each coordinate of each point
+  - randomly select a scalar t to change the length of the direction vector by
+  - offset point = point A - t*(direction vector) + offset
+  - Reconstruction:
+    - Used method described in class by Dr. Fichtinger
+    - Find the average of all the data points (this is our holding point)
+    - compute the vector from the holding point to each of the points in the dataset
+      - multiply the vector by -1 if it is pointing in the opposite direction
+    - find the average of these vectors, and make it unit length
+      - this is the direction vector of the reconstructed line
+  - error is the standard deviation between the original vector and the computed vector
+    - error stayed mostly consistent as the max offset increased up to 10
+
+7. Generate an orthonormal coordinate system 
+  - 
