@@ -54,3 +54,24 @@ CISC 330 assignment 1
   - if the quadratic formula yields two different values there are two intersection points
   - plug the value(s) for t into the equation of the line to solve for the intersection points
 
+5. Sphere reconstruction and simulation
+  - Method for picking random points on a sphere found at : https://www.jasondavies.com/maps/random-points/
+    - generate an evenly spaced list (p) of values between 0.5 and 1 
+      - should have as many elements as we have points
+      - range of 0.5 to 1 means that we will only plot points on the "northern hemisphere" of the sphere
+    - randomly the maximum offset for each point between -1* maximum offset and the maximum offset
+    - randomly select an angle to rotate around the z axis (phi)
+    - for each element P in the list p find angle rotated down from the z axis (psi) = arccos (2*P -1)
+    - x coordinate = cos(phi)*sin(psi) + (x coordinate of the center point of the sphere) + offset
+    - y coordinate = sin(phi)*sin(psi) + (y coordinate of the center point of the sphere) + offset
+    - z coordinate = cos(psi) + (z coordinate of the center point of the sphere) + offset
+  - Method for finding the least squares solution for the reconstruction of the sphere found at:
+          http://research.cs.queensu.ca/home/cisc271/pdf/class24.pdf
+          (Dr Ellis, CISC 271 class notes)
+    - Create a matrix M whose rows are [-2*xjT 1] where xjT is the row vector of each point in the dataset
+    - create a matrix b whose rows are [-1*xj.xj] where xj is a point in the dataset (1 row for each point)
+    - solve the linear equations M*[[ctr] [sigma]] = b
+       - ctr is the reconstructed center point of the sphere, and sigma is ctr.ctr - radius^2
+    - use sigma and the center point to solve for the radius
+  - error is the standard deviation between the initial center point and radius and the computed center point and radius
+    - The error value increased as the maximum offset increased 
