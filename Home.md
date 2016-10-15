@@ -1,5 +1,50 @@
 CISC 330 assignment 1
 
+**How to run:**
+- load the module corresponding to each set of questions
+- all points/ vectors should be numpy arrays
+  - Code for questions 1-4 located in Intersections.py
+    - enter the following line into the command line:
+         logic = slicer.modules.IntersectionsWidget.logic
+    - Question 1. 
+         intersection = logic.LineAndPlane(l0,l1,p0, n)
+    - Question 2.
+         (intersection, error) = logic.TwoLines(l0_1,l1_1,l0_2,l0_2)
+         - where l0_1, l1_1 are points on line 1 and l0_2 and l1_2 are on line 2
+    - Question 3. 
+         (intersection, error) = NLines(numLines, listOfLines)  
+         - where numLines is the number of lines included in the list of lines
+         - listOfLines is a list of lines, each line is given by 2 points 
+    - Question 4.
+         intersections = LineAndEllipsoid(l0, l1, a, b, c)  
+         - l0, l1 are points on the line
+         - a,b,c are the axes of the ellipsoid    
+
+  - Code for questions 5-6 located in SimAndRecon.py
+    - enter the following line into the command line:
+         logic = slicer.modules.SimAndReconWidget.logic
+    - Question 5:
+         (cCenter, cRadius, cError) = SphereRecon(ctr, radius, numPoints, maxOff)
+         - ctr and radius are the original center and radius of the sphere
+         - numPoints is the number of points to be generated on the sphere
+         - maxOff is the maximum offset
+         - to only simulate a sphere (not perform the reconstruction)
+               dataPoints = SphereSim(ctr, radius, numPoints, maxOff)
+    - Question 6:
+         (holdingPoint, direction, error) = LineRecon(A, B, numPoints, maxOff)
+         - A, B are points describing the original line
+         - numPoints is the number of points to be generated in the simulation
+         - maxOff is the maximum offset
+         - to only simulate a sphere (not perform the reconstruction)
+               dataPoints = LineSim(A, B, numPoints, maxOff)
+
+  - Code for questions 7-8 located in Transformations.py
+    - enter the following line into the command line:
+         logic = slicer.modules.TransformationsWidget.logic
+    - Question 7:
+           
+
+**Methods:**
 1. Find the intersection between a line and a plane
  - Given 2 points on a line, start by finding the direction vector and normalizing it by dividing it by it's length
  - The computed intersection is given by the following formula:
@@ -91,5 +136,30 @@ CISC 330 assignment 1
   - error is the standard deviation between the original vector and the computed vector
     - error stayed mostly consistent as the max offset increased up to 10
 
-7. Generate an orthonormal coordinate system 
-  - 
+7. Generate an orthonormal coordinate system located at the center of a triangle of points
+  - first find the center of gravity by finding the average of the 3 points
+  - create 3 vectors from the center to each of the three points
+  - the coordinates of these vectors go to form the columns of a matrix
+  - perform a QR decomposition of this matrix
+  - the columns of Q are vectors that form an orthonormal basis of the vector space
+  - tests check that the vectors are orthogonal to each other and all have unit length
+
+8. Rigid body transformation
+  - Method for computing the rotation matrix and translation matrix found at:
+     http://www.comp.nus.edu.sg/~hcheng/academic/HYPprojects/eyeBalls/ch8_image_reg.pdf (page 395)
+  - find the average of the 3 points in set 1 (A1,B1, C1) and set 2 (A2, B2 and C2)
+  - subtract this average from each of the 3 points in the set
+    - the two sets of points are now related by the rotation matrix only
+  - use single value decomposition to get the rotation matrix
+  - the translation vector is calculated by taking A2 - (rotation matrix)*A1
+  - homogeneous translation matrix is [[1,0,0,t[0]],
+                                       [0,1,0,t[1]],
+                                       [0,0,1,t[2]],
+                                       [0,0,0,  1 ]]
+    - where t is the translation vector
+  - homogeneous rotation matrix is [[r00, r01, r02, 0],
+                                    [r10, r11, r12, 0],
+                                    [r20, r21, r22, 0],
+                                    [0  ,  0 ,  0 , 1]]
+    - where rij is the value of the ith row and the jth column of the rotation matrix
+ - the overall transformation matrix is the homogeneous translation matrix * the homogeneous rotation matrix
