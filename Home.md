@@ -42,7 +42,15 @@ CISC 330 assignment 1
     - enter the following line into the command line:
          logic = slicer.modules.TransformationsWidget.logic
     - Question 7:
-           
+         (e1,e2,e3,center) = OrthoNormalCoordSystem(A, B, C)
+         - A, B, C are points
+    - Question 8:
+         transformationMatrix = RigidBodyTransformation(A1, B1, C1, A2, B2, C2)
+         - A1,B1,C1 are the original points
+         - A2,B2,C2 correspond to A1,B1,C2 after they have been transformed by the transformation matrix
+
+Test cases:
+- Each module contains test cases for each question. These can be viewed by hitting reload and test once the module has been    loaded
 
 **Methods:**
 1. Find the intersection between a line and a plane
