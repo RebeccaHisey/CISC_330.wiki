@@ -9,11 +9,20 @@ Questions:
 How to run simulator: 
 
 logic = slicer.modules.SimulateAndReconstructWidget.logic
+
 Simulator = logic.Simulator(N,Emax)
+
 Reconstructor = logic.ReconstructTumour(N, angles, contours)
+
+
 test with 1 image: 
+
     logic.SimulatorWithOneImage()
+
 test with 2 images:
+
     logic.SimulatorWithTwoImages()
+
 test Reconstructor with sphere:
+
     use reload and test button on widget
