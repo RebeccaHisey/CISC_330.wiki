@@ -23,6 +23,6 @@ test with 2 images:
 
     logic.SimulatorWithTwoImages()
 
-test Reconstructor with sphere:
+test best possible reconstruction with sphere:
 
     use reload and test button on widget
