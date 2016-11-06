@@ -5,7 +5,8 @@ Methods:
 >>>The source is 75cm above the object plane ([0,0,0]) so the coordinates of the source when the C-arm is in the home position are [0,750,0] (75cm = 750mm)
 >>>detector is 75cm below the object plane and is given by the point [1,-750,0] that is on the plane and the normal vector [0,1,0]
 >>> use the lineAndPlane module from homework1 to find the intersection of the line from the source to the simulated points with the detector plane
->>> multiply image points by matrix [[1,0,0],[0,0,1],[0,0,0]] to get points in (u,v,0) coordinates
+>>> multiply image points by matrix ([1,0,0],[0,0,1],[0,0,0]) to get points in (u,v,0) coordinates
+
     Reconstructor: see ReconstructorMethods.pdf
     Method for generating a surface on the reconstruction modified from LumpNav
     Method for constructing a chart modified from http://wiki.slicer.org/slicerWiki/index.php/Documentation/Nightly/Developers/Charts
