@@ -53,7 +53,7 @@ Analysis:
 
 >>both volumeRatio and surfaceAreaRatio are consistently very close to 1 meaning that the reconstruction is a good approximation of the tumour. It is also clear from the plot of the two models (green = reconstruction, black = ground truth) that the reconstruction is a close fit to the tumour.
 
-2. Only Rotate about z axis
+"2. Only Rotate about z axis"
 
     (volumeRatio, surfaceAreaRatio) = logic.OnlyZRotation()
 
@@ -65,7 +65,7 @@ Analysis:
 
 >>The results were as predicted. Both volumeRatio and surfaceAreaRatio were less than 1 meaning that the reconstruction had a lower surface area and volume than the ground truth sphere
 
-3. Observe how the volume ratio and the surface area ratio changes with increasing Emax
+"3. Observe how the volume ratio and the surface area ratio changes with increasing Emax"
 
     results = logic.ReconstructionWithContourErrors()
 
